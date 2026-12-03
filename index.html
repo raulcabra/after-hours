@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>AFTER HOURS</title><style>*{box-sizing:border-box}body{background:#191518;color:#f4efe5;font:16px system-ui;margin:auto;max-width:540px;padding:24px;text-align:center}h1,h2{font-family:Georgia;font-weight:400}h1{letter-spacing:5px}small{color:#c7a365}button,input{font:inherit;border:1px solid #8c737d;border-radius:12px;padding:12px;background:#30262b;color:#fff;margin:4px;cursor:pointer}button:disabled{opacity:.45} .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{min-height:130px;display:grid;place-content:center;gap:10px}.ivory{background:#f4efe5;color:#191518}.red{background:#850f29;color:#fff}.gold{background:#c7a365;color:#211b15}.card{padding:30px 20px;border-radius:18px;min-height:260px;display:grid;align-content:center;gap:12px}.card *{color:inherit}p{line-height:1.6}#notice{font-size:13px;color:#d0bfc6}.selected{background:#c7a365;color:#191518}hr{border:0;border-top:1px solid #54434b}progress{width:100%;accent-color:#c7a365}</style><small>THE COUPLES GAME</small><h1>AFTER HOURS</h1><p>Reconnect. Explore. Discover.</p><div id="players"></div><main id="main"></main><p id="notice"></p><hr><button onclick="historyView()">Historial</button><button onclick="backup()">Exportar</button><button onclick="document.getElementById('file').click()">Importar</button><input id="file" type="file" accept="application/json" hidden><button onclick="reset()">Reiniciar</button><button onclick="pinSetup()">PIN</button><button onclick="toggleDemo()">Modo prueba</button><script>
+const raw=[`Cinco besos|Sorprende a tu pareja con cinco besos inesperados, si le apetece.
+Chef privado|Prepara su cena favorita sin avisarle.
+Tentación|Envía tres mensajes coquetos durante el día.
+Admirador secreto|Esconde tres notas románticas en casa.
+Solo para tus ojos|Elige un outfit que sabes que le encanta.
+La primera vez|Recrea un detalle de cuando empezaron a salir.
+Manos mágicas|Ofrece un masaje de veinte minutos.
+Destino desconocido|Organiza una cita sin revelar el destino.
+Buenos días|Prepara su desayuno favorito.
+Banda sonora|Crea una playlist que cuente su historia.
+Una carta|Escribe una carta sobre lo que todavía te enamora.
+Tu bebida favorita|Sorprende a tu pareja con su bebida preferida.
+Sin pendientes|Resuelve una tarea que normalmente le corresponde.
+Tres cumplidos|Haz tres cumplidos específicos y sinceros.
+La invitación|Entrega una invitación formal a una cita en casa.
+Una flor|Regálale una flor sin motivo especial.
+Dulce secreto|Esconde su postre favorito y dale pistas.
+Fotografía|Envíale una foto de sus primeros meses juntos.
+Luz de velas|Prepara un rincón romántico en casa.
+Tu canción|Dedícale una canción y explica por qué.
+Cinco razones|Escribe cinco cosas que admiras de tu pareja.
+Cita exprés|Organiza una escapada de treinta minutos.
+El detalle perdido|Recupera una tradición que hayan dejado de hacer.
+Un recuerdo|Sorprende a tu pareja con algo que recuerde su primera cita.
+Hoy te consiento|Prepara una noche de descanso para tu pareja.
+Código secreto|Inventa una palabra que signifique quiero estar contigo.
+Una sorpresa|Compra un detalle pequeño y significativo.
+Baile inesperado|Invita a tu pareja a bailar en casa.
+Sin razón|Dile algo bonito en un momento inesperado.
+El menú|Diseña un menú personalizado para una cena en casa.
+Tu momento|Reserva media hora para algo que le encanta.
+Cuenta conmigo|Haz algo que facilite el día de tu pareja.
+Recuerdo favorito|Envíale un audio contando un recuerdo especial.
+Café para dos|Prepara una pequeña cita alrededor de un café.
+Una pista|Deja pistas que conduzcan a una sorpresa romántica.
+El abrazo|Ofrece un abrazo largo.
+Pequeño lujo|Haz especial una noche ordinaria.
+Te elegiría|Cuéntale por qué volverías a elegir a tu pareja.
+Atardecer|Organiza un momento juntos para disfrutar el atardecer.
+Segunda conquista|Invita a salir a tu pareja como si apenas la conocieras.`,`Sin distracciones|Pasen una hora juntos sin pantallas.
+Confesiones|Compartan una fantasía o deseo que quieran conversar.
+Primera cita|Recreen su primera cita.
+Nuestra historia|Recuerden sus tres momentos favoritos.
+El futuro|Imaginen una escapada juntos.
+Cocina para dos|Preparen una receta nueva.
+Preguntas pendientes|Háganse tres preguntas nuevas.
+Baila conmigo|Elijan tres canciones y bailen juntos.
+Cita a ciegas|Elijan al azar un lugar para cenar.
+El álbum|Revisen fotos antiguas juntos.
+Nuestro ritual|Inventen una tradición semanal.
+La lista|Escriban cinco experiencias que quieran vivir juntos.
+Intercambio|Cada uno organiza la mitad de una cita.
+La película|Preparen una noche de cine romántico.
+Mapa de recuerdos|Visiten un lugar significativo.
+Un deseo|Compartan algo que les gustaría recibir más en la relación.
+Cambio de rutina|Hagan algo distinto a su plan habitual.
+Miradas|Conversen sin interrupciones y mirándose a los ojos.
+Cartas al futuro|Escriban una nota para abrir dentro de un año.
+Nuestra noche|Diseñen juntos su noche ideal.`,`Dos desconocidos|Lleguen por separado a un bar. Inventen identidades e intenten conquistarse.
+Sex Shop Roulette|Visiten una sex shop y elijan juntos un accesorio que les interese explorar.
+Habitación 203|Reserven una habitación de hotel e interpreten personajes ficticios.
+Alter ego|Uno elige un juego de rol y el otro prepara la ambientación.
+Una invitada|Exploren la posibilidad de una cita con otra mujer adulta interesada, con consentimiento de todos.
+Mystery Box|Cada uno elige un accesorio íntimo sorpresa dentro de un presupuesto acordado.
+Bondage Night|Conversen sobre accesorios de restricción, límites y medidas de seguridad.
+Identidades secretas|Inventen personajes y mantengan sus identidades durante una cena.
+La invitación|Preparen una invitación misteriosa a una cita nocturna.
+El tercer nombre|Conversen sobre la posibilidad de un trío, sus deseos y límites.
+Bar clandestino|Conviertan su casa en un bar privado y asuman personajes diferentes.
+Noche de libertad|Si ambos lo desean, exploren la posibilidad de una cita con otra mujer adulta interesada.
+Código de vestimenta|Cada uno elige un look especial para una cita elegante.
+Bajo tu dirección|Uno diseña una noche temática y el otro prepara la ambientación acordada.
+El encuentro|Interpreten a dos viajeros que se conocen por casualidad.
+Room Service|Organicen una noche de hotel en casa, con menú y personajes.
+La apuesta|Compitan en un juego de mesa. El ganador elige la próxima cita temática.
+Fantasía compartida|Cada uno propone tres fantasías y eligen una que entusiasme a ambos.
+Coqueteo nocturno|Salgan a un bar y acuerden previamente si desean coquetear con otras personas adultas interesadas.
+Sin guion|Cada uno prepara una sorpresa romántica atrevida dentro de los límites acordados.`,`Tu fantasía, tu elección|Propón una experiencia de tu elección. Si ambos aceptan, tienen siete días para organizarla.
+The Wild Card|Diseña una experiencia especial sin limitarte a las tarjetas del juego. Ambos deben estar de acuerdo.`];
+const decks=raw.map(x=>x.split('\n').map(y=>y.split('|'))),names=['SECRET','TOGETHER','AFTER DARK','GOLDEN TICKET'],colors=['ivory','ivory','red','gold'],people=['Raúl','Sara'],key='after-hours-2';const fresh=()=>({used:[[],[],[],[]],pending:{},daily:['',''],week:'',history:[],pins:['',''],demo:false});let s=fresh(),p=null;try{const v=localStorage.getItem(key);if(v)s=JSON.parse(v)}catch(e){}const main=document.getElementById('main'),notice=document.getElementById('notice');function save(){try{localStorage.setItem(key,JSON.stringify(s));notice.textContent='Progreso guardado en este navegador.'}catch(e){notice.textContent='No se pudo guardar. Exporta tu partida.'}}function date(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Merida',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}function friday(){let d=new Date(date()+'T12:00:00Z');let n=d.getUTCDay();d.setUTCDate(d.getUTCDate()-((n+2)%7));return d.toISOString().slice(0,10)}function slot(k){return k===0?'secret'+p:k===1?'together':k===2?'red':'gold'}function select(n){p=null;home();if(s.pins[n]&&prompt('PIN de '+people[n])!==s.pins[n])return;p=n;home()}function home(){document.getElementById('players').innerHTML=people.map((n,i)=>`<button class="${p===i?'selected':''}" onclick="select(${i})">${n}</button>`).join('')+'<button onclick="p=null;home()">Ocultar</button>';if(p===null){main.innerHTML='<p>Selecciona tu perfil para jugar.</p>';return}let total=s.used.flat().length;main.innerHTML=`<p>${people[p]} · ${date()}</p><progress max="82" value="${total}"></progress><p>${total}/82 reveladas · ${s.history.filter(h=>h.done).length} completadas</p><div class="grid">${names.map((n,k)=>`<button class="tile ${colors[k]}" onclick="openDeck(${k})" ${allowed(k)?'':'disabled'}>${n}<small style="color:inherit">${s.pending[slot(k)]!==undefined?'Ver pendiente':decks[k].length-s.used[k].length+' disponibles'}</small></button>`).join('')}</div><p>${s.demo?'Modo prueba activo':'Una blanca al día · Roja cada viernes · Doradas sorpresa'}</p>`}function allowed(k){if(s.pending[slot(k)]!==undefined)return true;if(s.demo)return true;if(k<2)return s.daily[p]!==date();if(k===2)return s.week!==friday()&&new Date(date()+'T12:00:00Z').getUTCDay()===5;return false}function openDeck(k){if(p===null||!allowed(k))return;let a=slot(k);if(s.pending[a]!==undefined){show(k);return}draw(k)}function draw(k,replacement=false){let a=slot(k),pool=decks[k].map((_,i)=>i).filter(i=>!s.used[k].includes(i));if(!pool.length){alert('Mazo agotado');home();return}let i=pool[Math.floor(Math.random()*pool.length)];s.used[k].push(i);s.pending[a]=i;if(!replacement&&!s.demo){if(k<2){s.daily[p]=date();if(Math.random()<.07&&s.used[3].length<2&&s.pending.gold===undefined){let g=[0,1].find(i=>!s.used[3].includes(i));s.used[3].push(g);s.pending.gold=g}}if(k===2)s.week=friday()}save();show(k)}function show(k){let i=s.pending[slot(k)],c=decks[k][i];main.innerHTML=`<div class="card ${colors[k]}"><small>${names[k]}</small><h2>${c[0]}</h2><p>${c[1]}</p><small>${k===0?'No reveles tu misión.':'Solo si todos están de acuerdo.'}</small></div><button onclick="finish(${k},true)">Completar</button><button onclick="finish(${k},false)">Cambiar</button><button onclick="home()">Ocultar</button>`}function finish(k,done){let a=slot(k);s.history.push({k,i:s.pending[a],owner:p,date:date(),done});delete s.pending[a];save();if(done)home();else draw(k,true)}function historyView(){if(p===null)return;main.innerHTML='<h2>Historial</h2>'+s.history.filter(h=>h.k!==0||h.owner===p).map(h=>`<p>${h.date} · ${decks[h.k][h.i][0]} · ${h.done?'Completada':'Cambiada'}</p>`).join('')+'<button onclick="home()">Volver</button>'}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='after-hours-respaldo.json';a.click()}document.getElementById('file').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v.used)||v.used.length!==4||!Array.isArray(v.history)||!v.pending||!Array.isArray(v.pins)||!Array.isArray(v.daily))throw Error();if(confirm('¿Reemplazar partida actual?')){s=v;p=null;save();home()}}catch(e){alert('Respaldo inválido')}};function reset(){if(confirm('¿Borrar todo el progreso y recuperar las 82 cartas?')){s=fresh();p=null;save();home()}}function pinSetup(){if(p===null){alert('Selecciona tu perfil');return}let v=prompt('Nuevo PIN (vacío para quitarlo)');if(v!==null){s.pins[p]=v;save()}}function toggleDemo(){if(confirm('El modo prueba permite sacar cualquier carta y consume cartas del mazo. ¿Cambiar modo?')){s.demo=!s.demo;save();home()}}home();save();</script></html>
